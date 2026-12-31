@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090509">
+<title>For Ambar ♡</title>
+<style>
+:root{--bg:#090509;--wine:#3b1027;--wine2:#64183f;--pink:#ff9ed0;--soft:#f8d8e9;--muted:#c8a6b8}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 50% 20%,#2b0b1c 0%,#10070e 43%,#060406 100%);color:#fff0f7;font-family:Georgia,'Times New Roman',serif;min-height:100vh;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.25;background:radial-gradient(circle at 15% 30%,#ff80c4 0 1px,transparent 2px),radial-gradient(circle at 78% 65%,#ff80c4 0 1px,transparent 2px),radial-gradient(circle at 60% 12%,#ffb6db 0 1px,transparent 2px);background-size:170px 180px,230px 220px,190px 200px;animation:drift 18s linear infinite}
+@keyframes drift{to{background-position:0 180px,0 220px,0 200px}}
+.screen{display:none;min-height:100vh;padding:28px 18px;align-items:center;justify-content:center;position:relative;z-index:1}.screen.active{display:flex}
+.panel{width:min(620px,100%);text-align:center;margin:auto}
+.eyebrow{letter-spacing:.24em;text-transform:uppercase;color:#e7a0c4;font:11px Arial,sans-serif}
+h1{font-weight:400;font-size:clamp(36px,9vw,65px);margin:18px 0 10px;color:#ffe6f2;text-shadow:0 0 24px #c42b7c66}
+.script{font-style:italic;color:var(--pink)}
+p{font-size:clamp(17px,4.5vw,21px);line-height:1.85;color:#f4dce8;white-space:pre-line}
+button{font:14px Arial,sans-serif;letter-spacing:.06em;color:#fff0f8;background:linear-gradient(135deg,#6c1946,#351022);border:1px solid #b84e83;border-radius:999px;padding:14px 24px;cursor:pointer;box-shadow:0 0 24px #c32d7a20;transition:transform .2s,box-shadow .2s}
+button:hover{transform:translateY(-2px);box-shadow:0 0 28px #ff78b755}
+button:focus-visible{outline:2px solid #ffc5e3;outline-offset:4px}
+.small{font:12px Arial,sans-serif;color:var(--muted);letter-spacing:.08em}
+.progress{height:2px;background:#371629;margin:28px auto;max-width:280px;overflow:hidden;border-radius:9px}.bar{height:100%;background:#ff9ed0;width:0;transition:width .3s}
+.letter-card{background:linear-gradient(145deg,#1b0b15dd,#10070ddd);border:1px solid #672343;border-radius:22px;padding:clamp(22px,6vw,42px);box-shadow:0 18px 60px #0008,0 0 35px #7b1e4a19;backdrop-filter:blur(8px)}
+.packet-grid{display:grid;grid-template-columns:1fr;gap:14px;margin:28px auto;max-width:440px}
+.packet{padding:21px 18px;border-radius:16px;background:linear-gradient(135deg,#2b1020,#170a12);border:1px solid #713050;text-align:left;display:flex;align-items:center;gap:16px}
+.packet .emoji{font-size:29px}.packet strong{display:block;font-size:18px;font-weight:400;color:#ffe4f0}.packet small{display:block;color:#cda8bb;font:12px Arial,sans-serif;margin-top:6px;line-height:1.5}
+.packet button{margin-left:auto;padding:10px 13px;white-space:nowrap;font-size:12px}
+.fade{animation:fade .5s ease both}@keyframes fade{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+@media(min-width:560px){.packet-grid{grid-template-columns:1fr}}
+/* Silent animated ending */
+#ending{padding:0;background:#07050a;overflow:hidden}
+.scene{position:relative;width:100%;height:100vh;min-height:540px;overflow:hidden;background:linear-gradient(#100817 0%,#271021 48%,#0b080d 100%)}
+.moon{position:absolute;width:86px;height:86px;border-radius:50%;right:13%;top:12%;background:#ffd8eb;box-shadow:0 0 32px #ffb1d766,0 0 90px #ed77b322;opacity:.8}
+.city{position:absolute;bottom:30%;left:0;right:0;height:28%;opacity:.8;background:linear-gradient(90deg,transparent 0 3%,#100a13 3% 8%,transparent 8% 10%,#160b17 10% 17%,transparent 17% 20%,#100a13 20% 28%,transparent 28% 32%,#180b18 32% 39%,transparent 39% 44%,#100a13 44% 53%,transparent 53% 57%,#170a18 57% 65%,transparent 65% 70%,#100a13 70% 77%,transparent 77% 81%,#170a18 81% 91%,transparent 91%)}
+.window{position:absolute;bottom:0;width:100%;height:100%;background:repeating-linear-gradient(90deg,transparent 0 28px,#e67eb322 29px 32px,transparent 33px 55px);opacity:.35}
+.ground{position:absolute;bottom:0;height:34%;width:100%;background:linear-gradient(#170b17,#050407);border-top:1px solid #b64b7a30}
+.horizon-glow{position:absolute;bottom:26%;left:0;width:100%;height:90px;background:radial-gradient(ellipse,#d84b8b22,transparent 68%)}
+.rain{position:absolute;inset:0;opacity:.25;background-image:linear-gradient(105deg,transparent 0 48%,#f5c6df 49%,transparent 50%);background-size:47px 95px;animation:rain .45s linear infinite}
+@keyframes rain{to{background-position:0 95px}}
+.bench{position:absolute;bottom:23%;left:50%;transform:translateX(-50%);width:min(390px,82vw);height:100px;z-index:3}
+.back{position:absolute;left:8%;right:8%;top:0;height:48px;border:8px solid #432034;border-bottom:0;border-radius:8px 8px 0 0;box-shadow:inset 0 0 12px #e775a51a}
+.seat{position:absolute;left:0;right:0;top:47px;height:13px;background:linear-gradient(#81415e,#301426);border-radius:3px;box-shadow:0 4px 10px #000}
+.leg{position:absolute;top:58px;height:45px;width:8px;background:#492338}.leg.l{left:12%}.leg.r{right:12%}
+.people{position:absolute;left:50%;bottom:calc(23% + 47px);transform:translateX(-50%);width:210px;height:190px;z-index:4}
+.person{position:absolute;bottom:0;width:88px;height:155px;transition:all 1.3s cubic-bezier(.2,.8,.2,1)}
+.person.girl{left:16px}.person.boy{right:6px;transform:translateX(130px);animation:boyArrive 3s 1.2s forwards}
+@keyframes boyArrive{to{transform:translateX(4px)}}
+.head{position:absolute;top:0;left:24px;width:40px;height:44px;border-radius:48% 48% 45% 45%;background:#d9a0a1;z-index:2;box-shadow:inset -7px -2px #b97d88}
+.hair{position:absolute;top:-5px;left:19px;width:48px;height:30px;border-radius:55% 55% 30% 25%;background:#21121c;z-index:3}
+.body{position:absolute;top:38px;left:10px;width:67px;height:78px;border-radius:25px 25px 8px 8px;background:#8b315a;box-shadow:inset -9px 0 #5a1c3a}
+.boy .body{background:#25202c;box-shadow:inset -9px 0 #17121b}
+.arm{position:absolute;top:49px;left:7px;width:18px;height:70px;border-radius:15px;background:#d9a0a1;transform:rotate(12deg);transform-origin:top;z-index:4}
+.boy .arm{left:0;transform:rotate(-14deg)}
+.legs{position:absolute;top:106px;left:16px;width:25px;height:50px;background:#211722;border-radius:8px;transform:rotate(4deg)}
+.legs:after{content:"";position:absolute;left:28px;width:25px;height:50px;background:#211722;border-radius:8px;transform:rotate(-8deg)}
+.hug .girl{transform:translateX(26px) rotate(-4deg)}
+.hug .boy{animation:none;transform:translateX(-10px) rotate(-5deg)}
+.hug .boy .arm{animation:armhug 1.2s 1s forwards}
+.hug .girl .arm{animation:armhug2 1.2s 1s forwards}
+@keyframes armhug{to{transform:rotate(-65deg) translateY(4px)}}
+@keyframes armhug2{to{transform:rotate(65deg) translateY(3px)}}
+.scene.sofade{animation:sceneFade 1.5s forwards}@keyframes sceneFade{to{opacity:0}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<section id="welcome" class="screen active"><div class="panel fade">
+<div class="eyebrow">A little world made just for you</div>
+<h1>For <span class="script">Ambar</span> ♡</h1>
+<p class="small">A new year, a thousand feelings, and one very special person.</p>
+<div style="margin-top:32px"><button onclick="showScreen('letter')">Open your letter ♡</button></div>
+</div></section>
+<section id="letter" class="screen"><div class="panel letter-card fade">
+<div class="eyebrow">Just between us</div><h1 class="script">Meri Jaan ♡</h1>
+<div id="mainText"><p>My favourite person,</p><p class="small">Add your first letter paragraph in the LETTERS array in this website's code.</p></div>
+<div class="progress"><div class="bar" id="bar"></div></div>
+<div><button id="nextLetter" onclick="nextParagraph()">Next ♡</button></div>
+</div></section>
+<section id="packets" class="screen"><div class="panel fade">
+<div class="eyebrow">For every kind of day</div><h1 class="script">Open when…</h1>
+<p class="small">Three little letters for three little moments.</p>
+<div class="packet-grid">
+<div class="packet"><span class="emoji">💌</span><div><strong>When you miss me</strong><small>I'm always with you.</small></div><button onclick="openPacket(0)">Open ♡</button></div>
+<div class="packet"><span class="emoji">🫂</span><div><strong>When you feel alone</strong><small>Your pagal is right here.</small></div><button onclick="openPacket(1)">Open ♡</button></div>
+<div class="packet"><span class="emoji">🩷</span><div><strong>When we have a fight</strong><small>I'm still on your side.</small></div><button onclick="openPacket(2)">Open ♡</button></div>
+</div>
+<button onclick="startEnding()">One last thing, my jaan ♡</button>
+</div></section>
+<section id="packetLetter" class="screen"><div class="panel letter-card fade">
+<div id="packetEmoji" style="font-size:36px">💌</div><h1 class="script" id="packetTitle"></h1><p id="packetBody"></p>
+<button onclick="showScreen('packets')">Come back to me ♡</button>
+</div></section>
+<section id="ending" class="screen" aria-label="Silent animated scene">
+<div class="scene" id="scene"><div class="moon"></div><div class="city"><div class="window"></div></div><div class="horizon-glow"></div><div class="ground"></div><div class="rain"></div>
+<div class="bench"><div class="back"></div><div class="seat"></div><div class="leg l"></div><div class="leg r"></div></div>
+<div class="people" id="people">
+<div class="person girl"><div class="hair"></div><div class="head"></div><div class="body"></div><div class="arm"></div><div class="legs"></div></div>
+<div class="person boy"><div class="hair"></div><div class="head"></div><div class="body"></div><div class="arm"></div><div class="legs"></div></div>
+</div></div>
+</section>
+<script>
+const LETTERS = ["Yawwr 😭❤️ I just want to say ke thank youuu 🥹💗 it's first time in my life ke someone try to make me comfortable, someone giving me the reason why this this or that happened 🫂💕 and you can't understand how good it feels. And na you are the one jiski waja se I felt prioritized 🥺❤️ matlab ke na pori Zindagi dosron ke peeche bhaga but first time I felt ke someone also fears to lose meeee 😭💖 Kal jo mene question poocha tha ke what if we never talk again, it was because I want to see your response…", "…but it was like something I never expected from anybody 🥹❤️ like ke someone will react like this after hearing this question. You are the one with whom I shared everything that I want to be and apni family traumas share kiye 😭🫶🏻 matlab ke pata nhi kionnn, bus I feel comfortable with youuu 🩷🫂", "Mujeh apse baat krna, apke bare mein soochna, apka choti choti baton mein possessive honaaa 😭❤️ I know sometimes you feel ke mein tmse tang ajaon gaaa, but the fact it was my dream ke someone who is damn possessive for meee like youuu 🥹💗", "Mene kaha tha ke I want relationship, but the main cause is ke I want ke I will be able to ask about yourself 🫶🏻❤️ Like ke na I was thinking ke what if you liked someone else later, you will say ke mene pehli hi kaha tha ke we aren't in a relationship so you can talk to anyone and I can do whatever I want 😭💭 so that was my whole point for that.", "Iske baad I am very nervous to say this but I really really want to meet you once 🥹❤️ I know this isn't possible and I am not saying you to do this, bus I want to say this to you… 💌", "…cause jab Fatima aur Nabeeha ne apke ghar ana tha but wo nhi aye, then you said ke khudi tayar ho jaon gi, ache se kapre pehne lon gi, kuch order ke lon gi aur timepass kr lon giii 😭💗 that was the moment I was thinking ke someone with whom I really like to meet aur talk in person for a long time, they have a chance but they aren't coming. I think you'll get my point what I am trying to say 🥺🫶🏻", "I really liked your gift, it was amazing and the kiss damnnnnnnnnnnnnnn 😭❤️‍🔥💋 And once you asked me question ke tm overthinking nhi kartay and I said ke nahi, but the main point mein roz soochta hon tumhe, tumhare sath conversation krta hnnn and everything 🥹💭 I literally thinked ke after clg we both got admission in a same uni and now we are best friends and hamari class same hai, han sath ate jate hain, mene tumhe apne ghar walon se mil waya aur bhi bohot kuchhhh 🩷✨", "And even I dooo the whole conversations in mind thinking about you 😭❤️ Ibrahim tumhe pasand krta hai ye tumhe pata hai, tumse Abdullah ne baat krni thi tumhe pata hai, Zain was trying to talk to you — matlab ke you had options but you choosed meee 🥹💗 I can't tell how it feels.", "I know ke you don't like anyone but the thing ke mujeh nhi pasand ke koi tumhara nam bhi le 😭❤️ it's kinda awkward but yeah it is. I don't like ke Ibrahim tumhara nam le aur age bakwas kare. Mein nahi chahta ke Abdullah ya koi aur bhi tumhara nam apne mun se le mamaaaa 😭🫶🏻 But once we had conversation about your cousin Sarim. I know he is your cousin and you explained that, but the thing ke WHAT IF 😭💭", "The way you send me your pics, you can imagine how that feels 🥹💗 those are the moments I can give anything. I don't have words to express that feeling. You are sooo beautiful AAAAAAAAA 😭❤️‍🔥 Han usse zyada jab awaz shakal ke sath milti hai naaaa, Kiya bala hai uffffffff 🫠💖", "And mera aik sawal hota hai hamesha: why always Ambar? 🥹❤️ Isi waja se. Aur mein nahi ja raha kaheen bhi, academy chor kr. There aren't many reasons for me to come to academy, but the fact you are the one and only reason I come to academy 🫶🏻💗", "And the point you think ke mein kaheen chala jaon ga ya meri koi aur gf hai, to aik baat tension na looo 😭❤️ idher aur tumhara hi hn. Mene na bohot kuch ulta seedha likh diya hai, mujhe pata hai lkn kiya karonnn, likhna to tha hiiii 😭💌", "And last baat… I LOVE YOUUU, MERI JAAN. ❤️🫂💋 Hamesha wala. ♾️💗"];
+const PACKETS = [
+{title:"When you miss me",emoji:"💌",body:"Meri jaan, kabhi bhi aisa mat sochna ke tum akeli ho ya main tumhare saath nahi hoon. Main hamesha tumhare saath hoon, meri pagli. Chahe main tumhare paas physically na hoon, mera dil hamesha tumhare paas hai. Hamesha hamesha. ❤️🫂"},
+{title:"When you feel alone",emoji:"🥹",body:"Pagliiiii 😭😭 ye bhi koi sochne wali baat hai ke tum akeli ho? Idhar tumhara ek pagal naukar hamesha tumhari yaad mein pagal betha hai 😭❤️ Mujhe message kar lo naaa, meri jaan. Tumhara message aa jaye toh mera hi koi bhaaa ho jaye 😭😂❤️ Main hoon na tumhare liye, meri pagli. 🫶🏻"},
+{title:"When we have a fight",emoji:"🩷",body:"Meri jaan, beshak abhi hamari larai hui hai aur abhi hum dono naraz hain, lekin main phir bhi tumhari side par hoon. ❤️ Main hoon hi kutta 😭😂 thori der mein theek ho jaunga, bas mujhe thora sa time de dena. Hamari larai ka matlab ye thori hai ke mera pyaar khatam ho gaya. Tum meri apni ho aur main chahta hoon ke hum ek doosre ko samajh kar sab theek kar lein. I love you, meri jaan. 🫂❤️"}
+];
+let paragraph=0;
+function showScreen(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');window.scrollTo(0,0)}
+function renderParagraph(){const p=LETTERS[paragraph];document.getElementById('mainText').innerHTML='<p class="fade">'+escapeHtml(p)+'</p>';document.getElementById('bar').style.width=((paragraph+1)/LETTERS.length*100)+'%';document.getElementById('nextLetter').textContent=paragraph===LETTERS.length-1?'Continue to your little letters ♡':'Next ♡'}
+function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function nextParagraph(){if(paragraph<LETTERS.length-1){paragraph++;renderParagraph()}else showScreen('packets')}
+function openPacket(i){document.getElementById('packetEmoji').textContent=PACKETS[i].emoji;document.getElementById('packetTitle').textContent=PACKETS[i].title;document.getElementById('packetBody').textContent=PACKETS[i].body;showScreen('packetLetter')}
+function startEnding(){showScreen('ending');const people=document.getElementById('people');people.classList.remove('hug');void people.offsetWidth;setTimeout(()=>people.classList.add('hug'),3600)}
+renderParagraph();
+</script>
+</body></html>
